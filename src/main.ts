@@ -30,10 +30,8 @@ const toast = $("#toast");
 
 let sites: Site[] = [];
 let employees: Employee[] = [];
-/** Cache absensi hari ini untuk semua karyawan (key = employee id). */
+/** Cache absensi hari ini untuk semua karyawan */
 const todayStatus = new Map<string, { check_in: string | null; check_out: string | null }>();
-
-// ================= Jam & tanggal realtime =================
 
 function startClock(): void {
   const tick = () => {
@@ -76,7 +74,7 @@ async function loadTodayStatuses(): Promise<void> {
   renderEmployeeTable();
 }
 
-/** Badge status absensi untuk sel "Hari Ini" di tabel karyawan. */
+/** Badge status absensi untuk sel Hari ini. */
 function statusBadge(empId: string): string {
   const rec = todayStatus.get(empId);
   if (rec?.check_out) return '<span class="badge text-bg-primary">Selesai</span>';
@@ -84,7 +82,7 @@ function statusBadge(empId: string): string {
   return '<span class="badge text-bg-warning">Belum absen</span>';
 }
 
-/** Render tabel Data Karyawan (ID, nama, site, status hari ini). */
+/** Render tabel Data Karyawan */
 function renderEmployeeTable(): void {
   const selected = siteFilter.value;
   const list = employees.filter((e) => !selected || e.site_id === selected);
@@ -107,7 +105,7 @@ function renderEmployeeTable(): void {
     .join("");
 }
 
-/** Muat data master (site + karyawan) lalu isi semua dropdown. */
+/** Muat data master (site + karyawan) */
 async function loadMasterData(): Promise<void> {
   const [{ data: sitesData, error: e1 }, { data: empsData, error: e2 }] =
     await Promise.all([
@@ -133,14 +131,14 @@ async function loadMasterData(): Promise<void> {
   await loadTodayStatuses();
 }
 
-/** Isi dropdown site; opsional tambahkan opsi "Semua Site". */
+/** Dropdown Site */
 function fillSiteOptions(select: HTMLSelectElement, withAll: boolean): void {
   select.innerHTML =
     (withAll ? '<option value="">Semua Site</option>' : "") +
     sites.map((s) => `<option value="${s.id}">${s.nama}</option>`).join("");
 }
 
-/** Isi dropdown karyawan sesuai filter site di tab Absen. */
+/** Dropdown karyawan sesuai filter site */
 function fillEmployeeOptions(): void {
   const selected = siteFilter.value;
   const list = employees.filter((e) => !selected || e.site_id === selected);
@@ -158,7 +156,7 @@ function fillEmployeeOptions(): void {
   renderEmployeeTable();
 }
 
-/** Ambil catatan absensi hari ini untuk satu karyawan (atau null). */
+/** Catatan absensi hari ini untuk satu karyawan (atau null). */
 async function getTodayAttendance(employeeId: string) {
   const { data, error } = await supabase
     .from("attendance")
