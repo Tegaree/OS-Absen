@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #f4f6f9;
+}
+
+.navbar {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca);
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+}
+
+/* Warna aksen atas untuk setiap card */
+.card-accent-green {
+  border-top: 5px solid #198754;
+}
+
+.card-accent-blue {
+  border-top: 5px solid #0d6efd;
+}
+
+.card-accent-amber {
+  border-top: 5px solid #ffc107;
+}
+
+/* Status kartu karyawan hari ini */
+.status-card {
+  border-radius: 0.75rem;
+  border-left-width: 6px;
+}
+
+.status-belum {
+  border-left-color: #6c757d;
+}
+
+.status-masuk {
+  border-left-color: #198754;
+}
+
+.status-selesai {
+  border-left-color: #0d6efd;
+}
+
+/* Di layar kecil: tabel lebih padat & tombol besar agar mudah disentuh */
+@media (max-width: 576px) {
+  .btn {
+    min-height: 44px;
+  }
+
+  .table {
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 0.4rem;
+  }
+
+  #clock-time {
+    font-size: 1.5rem !important;
+  }
+}
