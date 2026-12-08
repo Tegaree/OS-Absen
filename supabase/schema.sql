@@ -16,7 +16,7 @@ create table if not exists public.employees (
   site_id uuid not null references public.sites(id) on delete restrict
 );
 
--- Tabel absensi (1 baris = 1 hari 1 karyawan)
+-- Tabel absensi 
 create table if not exists public.attendance (
   id uuid primary key default gen_random_uuid(),
   employee_id uuid not null references public.employees(id) on delete cascade,
